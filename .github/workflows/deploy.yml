@@ -1,0 +1,37 @@
+name: Deploy to server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: 强盛科技OMS全景复刻
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build
+        working-directory: 强盛科技OMS全景复刻
+        run: npm run build
+
+      - name: Deploy via webhook
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          cd 强盛科技OMS全景复刻/dist
+          tar czf ../deploy.tar.gz .
+          cd ..
+          curl -sS --fail-with-body -X POST https://pmvitamin.com/deploy/QS-OMS-Project \
+            -H "Authorization: Bearer $DEPLOY_TOKEN" \
+            --data-binary @deploy.tar.gz
