@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph SYS_TOP["前端与订单系统"]
+        OC["OC (订单中心)<br/>发货履约 / 换货售后"]
+        EP["EP (公域电商平台)<br/>线上销售"]
+        PRIV["私域平台<br/>小程序 / 商城"]
+        POS["POS (线下门店)<br/>门店销售与退换货"]
+    end
+
+    IC["库存中心 (RTIS)<br/>统一状态口径：冻结 / 预留 / 锁定 / 占用 / 核销"]
+
+    subgraph SYS_BOT["后端仓储与供应链系统"]
+        RMS["RMS / WMS / ERP<br/>仓储实物管理与B2B供应链"]
+    end
+
+    OC <-->|"预留、锁定、核销"| IC
+    EP -->|"冻结"| IC
+    PRIV <-->|"冻结、解冻"| IC
+    POS <-->|"核销、预留"| IC
+    IC <-->|"核销、占用"| RMS

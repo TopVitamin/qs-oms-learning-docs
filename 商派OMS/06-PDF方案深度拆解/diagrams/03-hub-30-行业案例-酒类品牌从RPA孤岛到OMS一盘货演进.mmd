@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph ASIS["As-is 现有架构(RPA驱动)"]
+        A_PUB["公域(京东/天猫) -> TP OMS -> TP WMS"]
+        A_PRI["私域(DP/STAFF/POS)"]
+        A_EO["自研EO(RPA拉取ToB&ToC订单结果)"]
+        A_SAP["SAP记账"]
+        A_PUB -.->|RPA/order result| A_EO
+        A_PRI -.->|RPA| A_EO
+        A_EO --> A_SAP
+    end
+    subgraph TOBE["To-be 目标架构(OMS+WMS共享库存)"]
+        T_PUB["公域多平台(京东/天猫/抖音/快手)"]
+        T_PRI1["私域ToC(小程序/门店)"]
+        T_PRI2["私域ToB(DP/NON-DP/STAFF/POS)"]
+        T_OMS["Shopex OMS(统一承接全渠道ToC)"]
+        T_WMS["WMS(inventory sharing)"]
+        T_EO["EO(专注ToB订单)"]
+        T_SAP["SAP"]
+        T_PUB -->|Omni-Channel orders| T_OMS
+        T_PRI1 --> T_OMS
+        T_PRI2 -->|to B orders| T_EO
+        T_EO -->|order| T_OMS
+        T_OMS -->|inventory allotment| T_WMS
+        T_WMS -->|return inventory data| T_OMS
+        T_WMS <-->|reconciliation| T_SAP
+        T_EO --> T_SAP
+    end
+    ASIS ==>|"IT架构升级"| TOBE

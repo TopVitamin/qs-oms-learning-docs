@@ -1,0 +1,65 @@
+# ONEX OMS 开源仓库核心业务模块清单（app/目录）
+
+> 共检测到 61 个应用模块，位于 `04-开源代码库/ONEX-OMS/app/`
+
+- `archive`：归档 - 归档
+- `base`：基础系统 - 基本的MVC框架。带有队列，key-value存储接口。类smarty的模版系统
+- `billcenter`：单据 - 业务数据生成相关销售单据、售后单据
+- `brush`：特殊订单 - 特殊订单处理
+- `channel`：第三方应用 - 第三方应用
+- `console`：console - 控制台
+- `crm`：CRM - CRM
+- `dbeav`：数据动态扩展 - 使用Entity-Attribute-Value模型动态扩展数据列，并提供数据回收站机制
+- `dchain`：外部erp管理 - 外部erp添加、管理
+- `dealer`：经销商 - 经销商管理
+- `desktop`：设置管理员账户 - 提供一个带有权限和工作流的操作环境。
+- `eccommon`：电商通用组件 - eccommon电子商务通用功能应用
+- `ediws`：EDIWMS接口服务 - EDIWMS接口服务
+- `entermembercenter`：企业用户中心 - 安装、验证、获取企业用户信息
+- `erpapi`：ERP API集成 - 封装对外API接口
+- `finance`：财务 - 财务
+- `financebase`：FinanceBase - 财务基础版
+- `flowctrl`：流程控制 - 流程控制
+- `goldentra`：goldentra - goldentra 对接（主档、每日金价、库存更新）
+- `image`：图库 - 图片存储系统
+- `inventorydepth`：库存深度管理 - Inventory depth management 库存深度管理
+- `invoice`：INVOICE - 订单发票管理
+- `iostock`：iostock - 出入库事务
+- `logistics`：物流公司规则设置 - 物流公司规则设置
+- `logisticsaccounts`：运费对账结算 - 运费对账结算
+- `logisticsmanager`：物流管理中心 - 物流单号、快递模板等与物流相关的管理
+- `machinecenter`：机器中心 - 机器中心
+- `material`：物料管理 - material manage物料管理
+- `mcpapi`：MCP API授权 - 提供MCP API身份交换、租户绑定和授权上下文。
+- `monitor`：作业监控 - 作业流程监控
+- `o2o`：O2O业务管理 - O2O业务管理
+- `ome`：OME - 业务处理引擎
+- `omeanalysts`：OME 报表统计 - OME 报表统计功能
+- `omeauto`：OMEAuto - 自动规则
+- `omecsv`：omecsv - ome导入导出
+- `omedlyexport`：发货单导出 - 导出发货单商品明细
+- `omevirtualwms`：模拟仓储物流 - 模拟仓储入库、出库、盘点商品库存和订单的发货、退货、换货
+- `openapi`：淘管数据接口 - 淘管数据接口
+- `organization`：组织架构管理 - 建立树形组织架构，通过配置关联帐号、终端（店铺）、仓储、物流。
+- `pam`：用户认证系统 - Pluggable Authentication Modules
+- `pos`：pos - pos
+- `presale`：预售 - 预售
+- `purchase`：PURCHASE - 采购
+- `qimen`：qimen - qimen中间件应用
+- `sales`：sales - 销售单
+- `setup`：系统安装工具 - 目前只是系统安装功能，将来会接管所有需要暂停服务的升级维护工作，本模块在数据库无法连接时也可使用。
+- `siso`：出入库流水控件 - 出入库流水控件
+- `taoexlib`：淘管基础库 - 淘管队列,导入导出
+- `taoguanallocate`：调拨单 - 调拨单
+- `taoguaninventory`：盘点单 - 盘点单
+- `taoguaniostockorder`：出入库单 - 出入库单
+- `taskmgr`：自动任务 - 自动任务
+- `tbo2o`：阿里全渠道管理 - 阿里全渠道管理
+- `tgkpi`：拣货绩效 - 拣货绩效统计
+- `tgstockcost`：淘管库存成本计算 - 淘管库存成本计算
+- `ticket`：ticket - 工单管理系统
+- `vop`：唯品会JIT - 唯品会JIT相关业务
+- `wap`：O2O移动端门店自提管理 - O2O移动端门店自提管理
+- `warehouse`：warehouse - 控制台
+- `wms`：仓储 - 仓储功能应用
+- `wmsmgr`：WMS管理 - 第三方仓储添加、绑定管理

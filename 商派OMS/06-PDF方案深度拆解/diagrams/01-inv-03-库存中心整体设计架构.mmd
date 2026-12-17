@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph CH["销售渠道层"]
+        direction LR
+        ON["线上 Online<br/>公域平台(天猫/京东) + 私域平台(小程序/微信/企微)"]
+        OFF["线下 Offline<br/>线下门店 + 经销商门店"]
+    end
+
+    subgraph SCH["库存调度层 (库存中心@DigiOS)"]
+        direction LR
+        RULE["自定义规则自动调配 & 库存分配管理"]
+        OMNI["全渠道可用库存<br/>(Omni channel inventory)"]
+        STRAT["库存共享分配策略<br/>共享/独立(share/independent) / 固定库存(Quota Stock) / O2O供应链管理"]
+        RULE <--> OMNI
+        OMNI <--> STRAT
+    end
+
+    subgraph PHY["实体仓储层"]
+        direction LR
+        IN_DEL["大仓在途库存<br/>(Main warehouse in delivery)"]
+        MAIN["实体仓储<br/>(Main warehouse)"]
+        STORE["门店<br/>(store)"]
+        CAINIAO["菜鸟仓 / 3PL"]
+        IN_DEL -.->|"库存转移 Stock transfer"| MAIN
+        MAIN -.->|"运输库存 Transportation Inventory"| STORE
+        MAIN -.->|"运输库存"| CAINIAO
+        IN_DEL -.->|"直配"| STORE
+    end
+
+    ON <--> RULE
+    OFF <--> STRAT
+    SCH <--> PHY

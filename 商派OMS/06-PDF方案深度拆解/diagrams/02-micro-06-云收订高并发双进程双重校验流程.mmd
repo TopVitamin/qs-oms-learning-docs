@@ -1,0 +1,9 @@
+flowchart TD
+    TM["电商平台(如TMALL)"] <--> API["平台开放API"]
+    API <--> Cloud["商派云收订(中心化流控与格式标准化)"]
+    Cloud <--> MainP["主收订进程"]
+    API <--> AuxP["辅收订进程"]
+    AuxP <-->|"数据对比 / 及时查补"| MainP
+    AuxP -.->|"出现不一致时"| Alert["人工预警"]
+    MainP --> Down["下游系统(ERP / KPI / CRM)"]
+    AuxP --> Down

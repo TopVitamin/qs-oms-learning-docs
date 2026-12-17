@@ -1,0 +1,41 @@
+flowchart LR
+    subgraph WH_OFF["线下仓网络"]
+        WA["线下A仓"]
+        WB["线下B仓"]
+        WC["线下C仓"]
+    end
+
+    subgraph ST_OFF["线下门店网络"]
+        SA["线下A店"]
+        SB["线下B店"]
+        SC["线下C店"]
+    end
+
+    subgraph WH_ON["中心大仓与逻辑仓"]
+        BJ["北京仓"]
+        SH["上海仓"]
+        GZ["广州仓"]
+        XC["X城市仓"]
+        LC["逻辑仓"]
+        BJ --> LC
+        SH --> LC
+        GZ --> LC
+        XC --> LC
+    end
+
+    MULTI["多渠道销售池"]
+    C_OFF["线下消费者<br/>(门店自提 / 送货到家)"]
+    C_BELONG["客户归属<br/>(有权限组织查看全盘库存)"]
+    C_ON["线上消费者<br/>(按销售情况建立总安全库存)"]
+
+    WA --- SA
+    WB --- SB
+    WC --- SC
+    SA --> MULTI
+    SB --> MULTI
+    SC --> MULTI
+    LC --> MULTI
+
+    WH_OFF -->|"线下消费"| C_OFF
+    C_BELONG -->|"跨仓查询与归属"| ST_OFF
+    LC -->|"线上消费"| C_ON

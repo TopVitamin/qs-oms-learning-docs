@@ -1,0 +1,28 @@
+flowchart LR
+    Client["终端用户"] --> SLB["负载均衡\n(阿里云SLB/Nginx/HA)"]
+    subgraph K8S["Kubernetes 集群"]
+        SLB --> IG["istio gateway\n(流控/链路监控/灰度)"]
+        subgraph AppSys["应用系统"]
+            Admin["应用后台"] --> APIGW["API Gateway\n(授权/鉴权/路由)"]
+            APIGW --> MS["微服务\n(消息/商品/基础/库存中心)"]
+        end
+        IG --> Admin
+        Istiod["istiod\n(流控/熔断)"] <--> AppSys
+        PromOp["prometheus-operator"] <--> AppSys
+        SkyOAP["Skywalking OAP"] <--> AppSys
+        UI["监控UI: Kiali / Grafana / Skywalking-UI"]
+        KubeComp["Kubernetes基础组件\nkube-dns (服务发现) / kube-configmap (配置服务)"]
+    end
+    subgraph Store["外部存储与监控引擎"]
+        MySQL[("MySQL")]
+        Sync["Logstash / Canal"]
+        OSS[("OSS服务")]
+        Redis[("Redis")]
+        ES[("ElasticSearch")]
+        Prom[("Prometheus")]
+    end
+    MS --> MySQL & OSS & Redis
+    MySQL --> Sync --> ES
+    PromOp --> Prom
+    SkyOAP --> ES
+    ES & Prom --> UI

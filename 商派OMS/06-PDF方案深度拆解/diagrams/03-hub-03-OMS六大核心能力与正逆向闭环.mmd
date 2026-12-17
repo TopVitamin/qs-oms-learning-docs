@@ -1,0 +1,18 @@
+flowchart LR
+    BuyerF["消费者（正向销售）"]
+    BuyerR["消费者（逆向售后）"]
+
+    subgraph Center["商派零售数字化枢纽（OMS）"]
+        OnlineCh["线上渠道
+天猫 / 京东 / 唯品会 / H5 / 小程序 / 抖音 / 小红书"]
+        Pool["全渠道库存池"]
+        OfflineNode["履约节点
+上海仓 / 北京仓 / 门店A / 门店B / 门店C"]
+        OnlineCh <--> Pool
+        Pool <--> OfflineNode
+    end
+
+    BuyerF -->|"线上订单（电商仓/门店/混合发货）"| OnlineCh
+    BuyerF -->|"线下订单（电商仓/门店/混合发货）"| OfflineNode
+    OnlineCh -->|"线上售后 / 门店售后"| BuyerR
+    OfflineNode -->|"线上售后 / 门店售后"| BuyerR

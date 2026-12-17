@@ -1,0 +1,46 @@
+flowchart TB
+    subgraph TOP["流量与触点层"]
+        T1["流量市场：微信 / 企业微信 / 钉钉 / 支付宝 / 其他"]
+        T2["电商平台：天猫 / 京东 / 苏宁 / 抖音 / 其他"]
+    end
+
+    subgraph OPEN["开放平台层"]
+        O1["流量市场 APIGateway"]
+        O2["云收订"]
+        O3["会员通"]
+        O4["商品通"]
+    end
+
+    subgraph UI["统一UI层 (Platform Portal)"]
+        U1["多端入口：小程序 / APP / H5 / PC"]
+        U2["可视化能力：页面可视化 / 规则可视化 / 配置可视化"]
+    end
+
+    subgraph SAAS["SAAS 业务应用层"]
+        S2C["2C应用：B2C商城 / BBC商城 / 云店 / 跨境电商 / 导购助手 / 积分商城 / 营销工具"]
+        S2B["2B应用：OMS订单管理 / PIM商品管理 / CRM会员管理 / CHB素材管理 / WMS仓库管理 / POS"]
+    end
+
+    subgraph APAAS["A-PAAS 业务中台层"]
+        BIZ["商业要素：用户 / 组织 / 渠道 / 店铺 / 会员 / 订单 / 库存 / 支付 / 商品"]
+        SVC["共享服务中心：商品中心 / 订单中心 / 库存中心 / 促销中心 / 会员中心 / 营销中心 / 用户中心 / 履约中心 / 结算中心 / 数据分析"]
+    end
+
+    subgraph PAAS["PAAS 技术架构层"]
+        P1["能力组件：连接管理 / 功能组件 / 业务组件(智能表单、流程引擎、版本引擎) / 消息集成"]
+        P2["基础微服务：消息 / 日志 / 权限 / 组织 / OSS / 任务 / 表单 / 主数据微服务"]
+    end
+
+    subgraph IAAS["IAAS 基础设施层"]
+        I1["Kubernetes (云原生) | MySQL / Redis / MongoDB / ES / OSS"]
+    end
+
+    subgraph SIDE["横向支撑：商派应用服务市场 & 集成平台"]
+        E1["身份授权 / 文档管理 / API管理 / 字段映射 / 定时任务 / 日志监控 / 加密安全 / 自定义逻辑"]
+    end
+
+    TOP --> OPEN --> UI --> SAAS --> APAAS --> PAAS --> IAAS
+    SIDE -.-> OPEN
+    SIDE -.-> SAAS
+    SIDE -.-> APAAS
+    SIDE -.-> PAAS

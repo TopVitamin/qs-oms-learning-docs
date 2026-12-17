@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph UP["上游接入渠道"]
+        U1["公域"]
+        U2["B2C"]
+        U3["B2B"]
+    end
+
+    subgraph CORE["库存中心 @DigiOS (Open SaaS)"]
+        subgraph M_SALE["销售域库存管理"]
+            S1["店铺销售库存"]
+            S2["销售预占"]
+            S3["渠道销售库存"]
+            S4["库存分配策略"]
+        end
+        subgraph M_PLAN["调度计划库存管理"]
+            P1["销售商品调度库存"]
+            P2["基础物料调度库存"]
+            P3["调度库存预占"]
+            P4["调度库存分配策略"]
+        end
+        subgraph M_ENT["实体库存管理"]
+            E1["实体库存总览"]
+            E2["实体仓管理"]
+            E3["调拨管理"]
+            E4["逻辑仓管理"]
+            E5["库存调整"]
+            E6["批次效期管理"]
+            E7["库存对账"]
+            E8["实体库存分货策略"]
+        end
+        PUB1["公共支撑：库存变动流水管理 | 权限管理"]
+        PUB2["开放集成：API (奇门)"]
+    end
+
+    subgraph DOWN["下游对接系统"]
+        D1["ERP"]
+        D2["WMS"]
+        D3["其他系统"]
+    end
+
+    UP --> CORE --> DOWN

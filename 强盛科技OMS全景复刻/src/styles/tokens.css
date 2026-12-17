@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  /* 统一中国一线B端中台高可读无衬线字体族（数值与单号通过 tabular-nums 严格对齐） */
+  --font-sans: "PingFang SC", "Inter", "Microsoft YaHei", -apple-system, BlinkMacSystemFont,
+    "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-mono: "PingFang SC", "Inter", "Microsoft YaHei", -apple-system, BlinkMacSystemFont,
+    ui-monospace, SFMono-Regular, Menlo, Consolas, sans-serif;
+
+  /* 品牌主色：现代企业中台清透蓝（Arco / AntD5 融合色阶 #1664FF） */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-200: #bfd5ff;
+  --color-brand-300: #93b8ff;
+  --color-brand-400: #5c91ff;
+  --color-brand-500: #1664ff;
+  --color-brand-600: #1664ff;
+  --color-brand-700: #0e52db;
+  --color-brand-800: #0942b8;
+
+  /* 全站 indigo 色阶统一收口至现代企业蓝，杜绝多套主题色撕裂 */
+  --color-indigo-50: #eef4ff;
+  --color-indigo-100: #dce8ff;
+  --color-indigo-200: #bfd5ff;
+  --color-indigo-300: #93b8ff;
+  --color-indigo-400: #5c91ff;
+  --color-indigo-500: #1664ff;
+  --color-indigo-600: #1664ff;
+  --color-indigo-700: #0e52db;
+  --color-indigo-800: #0942b8;
+  --color-indigo-900: #07328c;
+  --color-indigo-950: #041f5c;
+
+  /* 收敛 violet 至克制群青蓝灰 */
+  --color-violet-50: #f0f4ff;
+  --color-violet-100: #dce6ff;
+  --color-violet-200: #b8cdff;
+  --color-violet-500: #3460eb;
+  --color-violet-600: #2449c7;
+  --color-violet-700: #1a379c;
+
+  /* 中性画布、纯白纸张与清晰文字层级 */
+  --color-canvas: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f7f9fc;
+  --color-ink-primary: #1d2129;
+  --color-ink-secondary: #4e5969;
+  --color-ink-muted: #6b7785;
+  --color-ink-subtle: #86909c;
+
+  /* 现代企业中台克制圆角体系（4px ~ 12px，彻底告别 2px 锯齿旧后台） */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-pill: 9999px;
+
+  /* 极轻弥散投影，替代沉重硬框套框 */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.03), 0 1px 3px 0 rgb(15 23 42 / 0.02);
+  --shadow-popover: 0 8px 24px -4px rgb(15 23 42 / 0.1),
+    0 2px 8px -2px rgb(15 23 42 / 0.05);
+  --shadow-floating: 0 16px 40px -8px rgb(15 23 42 / 0.16),
+    0 4px 12px -2px rgb(15 23 42 / 0.06);
+  --shadow-drawer: 0 6px 20px -4px rgb(15 23 42 / 0.08);
+}
+
+:root {
+  /* 双栏现代中台布局尺寸常量：68px 一级图标导轨 + 196px 二三级常驻白底子导航 */
+  --oms-rail-w: 68px;
+  --oms-subnav-w: 196px;
+  --oms-sidebar-w: 264px;
+  --oms-sidebar-collapsed-w: 68px;
+  --oms-topbar-h: 52px;
+  --oms-tabs-h: 38px;
+  --oms-footer-h: 32px;
+  --oms-drawer-md: 100%;
+  --oms-drawer-lg: 100%;
+
+  /* 轻柔边框、品牌色与焦点语义变量（供全站组件统一引用） */
+  --oms-brand: #1664ff;
+  --oms-brand-hover: #0e52db;
+  --oms-brand-soft: #eef4ff;
+  --oms-border: #e5e8ef;
+  --oms-border-default: #e5e8ef;
+  --oms-border-strong: #d0d7e2;
+  --oms-border-subtle: #f0f2f6;
+  --oms-ring-brand: rgb(22 100 255 / 0.16);
+  --oms-scrim: rgb(15 23 42 / 0.28);
+
+  /* 全局Z-Index层级契约 */
+  --z-sticky: 10;
+  --z-bulkbar: 20;
+  --z-drawer: 25;
+  --z-chrome: 30;
+  --z-dialog: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+  --z-toast: 80;
+}

@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Front["前端销售渠道"]
+        EC["第三方电商门户\n(Tmall/JD/小红书/考拉/拼多多/抖音/唯品会等)"]
+        Mall["自建会员商城"]
+        Store["实体门店"]
+    end
+    subgraph Mid["商派智能运营中台 (OMS)"]
+        OMS["订单管理 / 售后管理 / 库存管理 / 门店管理 / 商品资源管理 / 统计报表"]
+    end
+    subgraph Back["企业后端系统"]
+        B1["仓储管理系统 (WMS)"]
+        B2["物流配送系统"]
+        B3["财务结算系统"]
+        B4["SAP系统"]
+        B5["BI系统 / POS / CRM"]
+    end
+    EC & Mall <-->|"公有云标准API通道集成"| OMS
+    Store <--> OMS
+    OMS <-->|"1.API直连 / 2.FTP中间件 / 3.数据API授权"| Back

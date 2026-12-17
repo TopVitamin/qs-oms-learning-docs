@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph Ext["第三方平台 & 外部系统"]
+        Cloud["ShopeX云收订"]
+        ERP["其他外部ERP系统"]
+    end
+    subgraph Gateway["接口中心 (统一收发)"]
+        S1["订单调度器"]
+        S2["退单调度器"]
+        S3["换货单调度器"]
+        S4["其他调度器"]
+    end
+    MQ[("消息队列 (MQ)")]
+    Inner["内部业务服务中心"]
+    Cloud -->|"HTTP"| Gateway
+    ERP -->|"HTTP"| Gateway
+    S1 & S2 & S3 & S4 -->|"生产"| MQ
+    MQ -->|"消费"| Inner

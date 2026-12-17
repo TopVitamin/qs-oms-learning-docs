@@ -1,0 +1,38 @@
+flowchart TD
+    subgraph Omni["全渠道层（线上 / 线下 / 国际）"]
+        D2C["2C-D2C私域
+扫码购 / 导购助手 / 云店"]
+        EC["2C-电商平台
+自营商城 / 天猫 / 京东 / 唯品会 / 小程序 / 抖音 / 小红书"]
+        StorePOS["2C-线下门店 / POS"]
+        B2B["2B-渠道订货
+订货 / 客户管理 / 线上合同 / 采购返利 / 授信额度"]
+    end
+
+    subgraph Hub["业务枢纽层"]
+        Matrix["开放平台 (Shopex Matrix)"]
+        OMS["零售数字化枢纽 / 智能运营协同平台 / OMS"]
+        Middleware["集成平台 (Shopex Middleware)"]
+        WMS["WMS 仓储管理系统"]
+        Matrix <--> OMS
+        OMS <--> Middleware
+        OMS <--> WMS
+    end
+
+    subgraph Backend["后端系统与履约网络"]
+        SAP["SAP / ERP"]
+        CRM["CRM"]
+        POS["POS"]
+        Stores["线下门店群"]
+        WH["总仓 / 分仓"]
+        Fulfill["履约方式：自提 / 闪送 / 货运"]
+    end
+
+    Omni <-->|"订单 / 商品 / 库存 / 账单"| Matrix
+    Middleware <--> SAP
+    Middleware <--> CRM
+    Middleware <--> POS
+    POS <--> Stores
+    WMS <--> WH
+    Stores --> Fulfill
+    WH --> Fulfill

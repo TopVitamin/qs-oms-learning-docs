@@ -1,0 +1,22 @@
+flowchart TD
+    subgraph Front["全渠道前端"]
+        EC["电商业务(品牌官网/小程序/天猫/京东)"]
+        Cloud["云店(导购/KOC <-> 会员)"]
+        Offline["线下门店"]
+        Cloud <--> Offline
+    end
+    Matrix["开放平台(Shopex Matrix)"]
+    OMS["微服务智能运营中台(OMS)"]
+    MW["集成平台(Shopex Middleware)"]
+    Front -->|"订单/商品/库存/会员/内容"| Matrix --> OMS --> MW
+    OMS <--> WMS["WMS"]
+    WMS <--> MWH["总仓(Main Warehouse)"]
+    MWH <--> ECWH["电商仓(EC Warehouse)"]
+    MWH <--> SWH["门店仓(Store Warehouse)"]
+    MW <--> SAP["SAP"]
+    MW <--> BI["BI"]
+    MW <--> CS["客服系统(Customer Service)"]
+    MW --> Stores["线下履约门店"]
+    CS <--> Stores
+    Stores --> Fulfill["自提(Pick-Up) / 配送(Delivery)"]
+    MWH --> Fulfill

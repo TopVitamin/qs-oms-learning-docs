@@ -1,0 +1,22 @@
+flowchart LR
+    U["用户及第三方系统"] --> IIG["istio-ingress-gateway"]
+    OPS["运维管理"] --> NING["nginx-ingress"]
+    subgraph Mesh["Service Mesh Istio"]
+        BZM["bz-mgr集群(业务聚合展示层)"] --> MSG["ms-gateway集群(Spring Cloud Gateway)"]
+        MSG --> SVC["中心微服务集群(基础/商品/库存/客户/营销/采购/报表/接口/订单中心)"]
+        BASE["基础服务(OSS/xxljob/消息/Seata)"]
+        NACOS["Nacos服务注册集群(Node1/Node2/Node3)"]
+        ADMIN["中间件管理端(nacos admin/seata admin/xxljob admin)"]
+        SVC <--> BASE
+        SVC -.-> NACOS
+    end
+    subgraph Infra["存储/日志/监控"]
+        DB["数据存储(MySQL/Redis/Elasticsearch)"]
+        LOG["日志采集分析集群(SLS/EFK)"]
+        MON["服务监控(Grafana/Prometheus/Skywalking)"]
+    end
+    IIG --> BZM
+    NING --> ADMIN
+    SVC --> DB
+    SVC --> LOG
+    SVC --> MON

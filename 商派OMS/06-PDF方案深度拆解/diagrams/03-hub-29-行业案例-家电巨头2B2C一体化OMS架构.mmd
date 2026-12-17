@@ -1,0 +1,13 @@
+flowchart TD
+    B2B["2B: B2B下单门户"]
+    B2C["2C: 天猫 / 京东等平台"]
+    OMS["OMS(全渠道订单中枢)"]
+    TOMS["TOMS"]
+    LMS["LMS(物流仓储系统)"]
+
+    B2B --> OMS
+    B2C --> OMS
+    OMS -->|"店铺订单"| TOMS
+    TOMS -->|"可售库存"| OMS
+    TOMS -->|"商品数据 / 出入库单据"| LMS
+    LMS -->|"库存数据 / 物流跟踪"| TOMS

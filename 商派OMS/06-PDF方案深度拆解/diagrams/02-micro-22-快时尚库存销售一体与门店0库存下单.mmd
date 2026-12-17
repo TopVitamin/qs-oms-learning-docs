@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph Channels["全渠道订单入口"]
+        C1["微信 / 官网"]
+        C2["直营店 / 加盟店 (含门店0库存成交订单)"]
+        C3["天猫 / 淘宝"]
+    end
+    Channels --> Mid["业务中台 (统一库存一盘货)"]
+    Mid <--> ESB["ESB"] <--> ERP["ERP"]
+    Mid --> Route{"智能订单路由引擎"}
+    Route --> Stores["多门店服务网点 (直营店/加盟店)"]
+    Route --> MainWH["上海大仓"]
+    Stores & MainWH --> Deliv{"客户自主选择履约方式"}
+    Deliv --> Home["送货上门"]
+    Deliv --> Pickup["门店自提"]

@@ -1,0 +1,13 @@
+flowchart TD
+    PLAT["前端销售平台(小程序/Tmall/JD/平安B2B)"]
+    OLD["Old OMS(旧系统)"]
+    NEW["Shopex OMS(新系统)"]
+    WMS["WMS"]
+    ERP["ERP(SAP)"]
+
+    NEW -->|"步骤1: 初始化主数据 + 与WMS集成同步库存"| WMS
+    WMS -.->|"步骤4: 停止库存写回旧OMS"| OLD
+    OLD -->|"步骤3: 导入历史销售/订单/售后数据"| NEW
+    PLAT -->|"步骤5: 切换新订单捕获至新OMS"| NEW
+    PLAT -.->|"步骤6: 停止抓新单,仅回传历史发退货状态"| OLD
+    NEW <-->|"步骤7: 与SAP/ERP集成并推送协调结果"| ERP

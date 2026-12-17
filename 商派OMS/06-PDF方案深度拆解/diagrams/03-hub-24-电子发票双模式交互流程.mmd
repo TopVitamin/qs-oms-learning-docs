@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph Mode1["模式一: 天猫通道"]
+        TM["销售渠道(天猫)"] -->|"接收开票请求"| OMS1["OMS"]
+        OMS1 <-->|"发送开票信息/接收电子发票"| TMP["天猫开票平台"]
+        OMS1 -->|"传输电子发票"| ERP1["ERP系统"]
+    end
+    subgraph Mode2["模式二: 京东及其他渠道"]
+        JD["销售渠道(京东等)"] -->|"接收开票请求"| OMS2["OMS"]
+        OMS2 -->|"申请开票"| ERP2["电子发票开票系统/ERP系统"]
+        ERP2 -->|"同步电子发票.pdf"| OMS2
+        OMS2 -->|"同步电子发票.pdf"| JD
+    end

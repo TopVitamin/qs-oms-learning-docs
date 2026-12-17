@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph SalesLE["销售法体"]
+        LA["销售法体A (A商品/B商品)"]
+        LB["销售法体B (A商品/B商品)"]
+    end
+    LA & LB -->|"订单"| Check{"OMS 判断本法体库存"}
+    Check -->|"有货"| SO["生成销售单"]
+    Check -->|"无货(跨法体借货)"| PO["自动生成内部采购单"] --> Audit["审核"] --> SAP["SAP 财务/库存过账"]
+    SAP -->|"法体A: A商品库存 -1\n法体B: A商品入库 +1 再出库 -1"| Inbound["WMS 入库确认"]
+    SO --> WMS["WMS (3个仓) 发货"]
+    Inbound --> WMS
+    WMS -->|"发货回传"| SAP

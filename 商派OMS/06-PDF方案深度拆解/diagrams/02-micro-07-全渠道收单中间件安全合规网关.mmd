@@ -1,0 +1,15 @@
+flowchart TD
+    ALI["阿里(ALI)"] --> JST_DB["聚石塔 RDS"] --> QM["奇门网关"] --> OMS["商派 OMS"]
+    JD["京东"] --> YD_DB["云鼎 RDS"] --> HF["虎符网关"] --> OMS
+    PDD["拼多多"] --> DDY_DB["多多云 数据库"] --> YZ["云舟网关"] --> OMS
+    DY["抖音"] --> DYY_DB["抖音云 数据库"] --> DYGW["抖音网关"] --> OMS
+    subgraph CloudOrder["云收订合规中间件层"]
+        JST_DB
+        QM
+        YD_DB
+        HF
+        DDY_DB
+        YZ
+        DYY_DB
+        DYGW
+    end

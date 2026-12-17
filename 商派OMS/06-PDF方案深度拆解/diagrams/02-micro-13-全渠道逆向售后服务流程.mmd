@@ -1,0 +1,9 @@
+flowchart LR
+    C["消费者"] -->|"发起售后(仅退款/退货退款/换货)"| Type{"售后渠道"}
+    Type -->|"线上退换货"| Online["线上退换货入口"]
+    Type -->|"线下退换货"| Store["线下门店(门店员工质检)"]
+    Online -->|"快递寄回"| GoodWH["正品仓库"]
+    Online -->|"快递寄回"| ReturnWH["次品/退货仓库"]
+    Store -->|"质检合格"| GoodWH
+    Store -->|"质检合格(返回仓库/再次售卖)"| ReturnWH
+    Store -->|"质检不合格(返回仓库)"| ReturnWH

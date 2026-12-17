@@ -1,0 +1,17 @@
+flowchart LR
+    Core["集团版 ONE-OMS 商派业务中台(云原生+微服务)"]
+    subgraph Tenants["多品牌多租户OMS实例"]
+        OMS1["OMS 01(商品/订单/会员/财务)"] --> B1["品牌A"] <--> App1["B2C品牌云店应用"]
+        OMS2["OMS 02(商品/订单/会员/财务)"] --> B2["品牌B"] --> App2["其他应用"]
+        OMS3["OMS 03(商品/订单/会员/财务)"] --> B3["品牌C"] --> App3["其他应用"]
+    end
+    subgraph Ext["外部集成与渠道"]
+        E1["外部系统集成 / 外部渠道对接"]
+        E2["2C应用集成 / 直营连锁门店"]
+    end
+    Core --> OMS1
+    Core --> OMS2
+    Core --> OMS3
+    Core <--> E1
+    E1 --> OMS1
+    E2 --> App1

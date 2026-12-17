@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph SRC["外部实物库存来源"]
+        ERP["ERP<br/>扣留 / 残次 / 正品"]
+        WMS["WMS<br/>正品 / 残次 / 扣留 / 预占"]
+        TPL["3PL<br/>正品 / 残次 / 扣留 / 预占"]
+        ST["门店仓<br/>正品 / 残次 / 预占"]
+    end
+
+    subgraph ENT["实体域库存 (全域数字化视图)"]
+        AVAIL["可用库存维度<br/>效期维度：新鲜 / 普通 / 临期<br/>品质维度：正品 / 残次 / 待检"]
+        HOLD["预占 / 扣留"]
+        TRANSIT["四类在途库存<br/>销售在途 / 退货在途 / 采购在途 / 调拨在途"]
+        BASE["实体库存底座"]
+    end
+
+    ERP --> ENT
+    WMS --> ENT
+    TPL --> ENT
+    ST --> ENT

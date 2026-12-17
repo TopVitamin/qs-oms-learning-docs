@@ -1,0 +1,166 @@
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-ink-primary);
+    background-color: var(--color-canvas);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* 等宽数字与单号规范（统一无衬线字体，靠 tabular-nums 严丝合缝对齐数字列） */
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.oms-mono-code {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.oms-num-cell {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 现代细滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(148 163 184 / 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(100 116 139 / 0.55);
+}
+
+/* Radix UI 平滑进入与退出动效（禁止在 oms-scale-in 内写 translate，避免与 Tailwind v4 translate 叠加偏移） */
+@keyframes oms-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oms-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes oms-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes oms-scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes oms-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oms-rule-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(22 100 255 / 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgb(22 100 255 / 0.12);
+  }
+}
+
+.oms-overlay[data-state="open"] {
+  animation: oms-fade-in 150ms ease-out;
+}
+.oms-overlay[data-state="closed"] {
+  animation: oms-fade-out 120ms ease-in;
+}
+
+.oms-dialog-content[data-state="open"] {
+  animation: oms-scale-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.oms-dialog-content[data-state="closed"] {
+  animation: oms-scale-out 120ms ease-in;
+}
+
+.oms-drawer-content[data-state="open"] {
+  animation: oms-fade-in 140ms ease-out;
+}
+.oms-drawer-content[data-state="closed"] {
+  animation: oms-fade-out 110ms ease-in;
+}
+
+.oms-popover-content[data-state="open"] {
+  animation: oms-popover-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.oms-rule-hit-pulse {
+  animation: oms-rule-pulse 1.4s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oms-overlay,
+  .oms-dialog-content,
+  .oms-drawer-content,
+  .oms-popover-content,
+  .oms-rule-hit-pulse {
+    animation: none !important;
+  }
+}

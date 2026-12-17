@@ -1,0 +1,19 @@
+flowchart LR
+    Client["终端入口\n(Web/APP/小程序/API)"] <--> Proxy["反向代理\nNginx + Keepalive\n(负载均衡/动静分离/缓存)"]
+    Proxy <--> Istio["入口网关集群\nIstioIngress\n(动态路由/熔断限流)"]
+    subgraph Mesh["微服务核心集群"]
+        Istio <--> BFF["业务聚合服务集群"]
+        BFF <--> GW["Spring Cloud Gateway"]
+        GW <--> Shared["共享服务集群\n(基础/商品/库存/权限/订单中心)"]
+        Shared <--> Async["消息中心微服务集群\n分布式任务服务集群"]
+        Gov["治理与观测\nKube-DNS / Kube-ConfigMap\nSkyWalking / Prometheus / EFK"]
+        Gov <--> BFF & GW & Shared & Async
+    end
+    subgraph Data["数据层"]
+        DB["MySQL / Redis / MQ / ES"]
+    end
+    subgraph CICD["CI/CD"]
+        Ops["Jenkins / K8S / Docker"]
+    end
+    Mesh <--> Data
+    Ops -.-> Mesh

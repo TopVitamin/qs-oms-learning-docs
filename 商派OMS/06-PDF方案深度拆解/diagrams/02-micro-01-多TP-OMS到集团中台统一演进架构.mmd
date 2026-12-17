@@ -1,0 +1,33 @@
+flowchart TD
+    subgraph Channels["全渠道流量层"]
+        Pub["公域(抖音/天猫/京东/小红书/新渠道+)"]
+        Pri["私域(B.com/WMP/新渠道+)"]
+        StoreFront["线下门店(Store)"]
+        Pri <--> StoreFront
+    end
+    OMS["集团统一中台 OMS"]
+    Pub -->|"商品/订单/库存/会员/资产"| OMS
+    Pri -->|"商品/订单/库存/会员/资产"| OMS
+    subgraph ERP["内部核心系统"]
+        SAP["SAP"]
+        BI["BI"]
+        CRM["CRM"]
+    end
+    subgraph Fulfill["全渠道履约网络"]
+        WMS["WMS"]
+        MainWH["总仓(Main Warehouse)"]
+        ECWH["电商仓(EC Warehouse)"]
+        StoreWH["门店仓(Store Warehouse)"]
+        Stores["线下履约门店"]
+    end
+    OMS <--> SAP
+    OMS <--> BI
+    OMS <--> CRM
+    OMS <--> WMS
+    OMS --> Stores
+    CRM <--> Stores
+    WMS <--> MainWH
+    MainWH <--> ECWH
+    MainWH <--> StoreWH
+    Stores --> Delivery["自提(Pick-Up) / 配送(Delivery)"]
+    MainWH --> Delivery

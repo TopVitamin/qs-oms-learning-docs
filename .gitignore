@@ -1,0 +1,35 @@
+# macOS / Windows 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+
+# 编辑器与本地工具目录
+.vscode/
+.idea/
+.codex/
+.claude/
+*.swp
+*~
+*.log
+
+# 原始方案PDF与Excel附件（体积大且仅作本地参考，不随仓库上传）
+商派OMS/02-官网方案与白皮书/产品方案宣传/
+
+# 第三方开源参考源码仓库（181MB，仅本地查验，不混入学习资料仓库）
+商派OMS/04-开源代码库/
+
+# PDF逐页渲染过程图片缓存（62MB，保留diagrams精选图与拆解正文）
+商派OMS/06-PDF方案深度拆解/_pages/
+
+# 本地协作与启动交接草稿（含本机绝对路径与对话提示词，仅本地保留）
+强盛科技OMS-项目启动交接简报.md
+
+# 前端依赖、构建产物与覆盖率报告
+强盛科技OMS全景复刻/node_modules/
+强盛科技OMS全景复刻/dist/
+强盛科技OMS全景复刻/coverage/
+node_modules/
+dist/
+coverage/

@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph Front["全渠道前端"]
+        POS["品牌实体门店 (自营/加盟)"]
+        VIPS["唯品会官方店 (EC B2B)"]
+        TM["天猫/京东旗舰店 (EC B2C)"]
+        Web["品牌官网 (PC/H5/小程序/APP)"]
+    end
+    BrandWH["品牌大仓 / 电商仓 / 代理仓"]
+    OMS["商派 OMS 智能运营中台"]
+    MW["商派接口中间件"]
+    ERP["企业内部 ERP"]
+    Qimen["阿里奇门 / 京东虎符网关"]
+    WMS["第三方仓储物流 WMS"]
+    Express["物流 (顺丰/京东/其它)"]
+
+    POS -->|"POS同步订单"| OMS
+    VIPS & TM -->|"收订"| OMS
+    Web <-->|"产品资料/价格接口"| OMS
+    BrandWH <-->|"订单/退货单/取消"| OMS
+    OMS <-->|"全量库存/调拨/实时查询/销售&退货单"| MW <--> ERP
+    OMS <-->|"B2B&B2C订单/退货/取消/商品资料"| Qimen <--> WMS
+    ERP <-->|"B2B出入库/转仓/盘点/商品资料"| WMS
+    WMS <-->|"快递单生成"| Express <--> OMS

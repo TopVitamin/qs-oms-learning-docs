@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph Mode1["模式一: 整体OMS赋能"]
+        Brand["品牌客户"] <--> OMS["OMS"] <--> WMS["WMS"] <--> SAP["SAP"]
+    end
+    subgraph Center["微服务架构下的中心化能力"]
+        Hub["运营中台(对接线上平台/线下门店)"]
+        Hub --- C1["商品中心"]
+        Hub --- C2["订单中心"]
+        Hub --- C3["库存中心"]
+        Hub --- C4["营销中心"]
+        Hub --- C5["财务中心"]
+        Hub --- C6["报表中心"]
+    end
+    subgraph Mode2["模式二: 中心化能力独立外放"]
+        Out1["品牌-商品中心"]
+        Out2["品牌-订单中心"]
+        Out3["品牌-库存中心"]
+    end
+    Center --> Mode1
+    Center --> Out1
+    Center --> Out2
+    Center --> Out3
